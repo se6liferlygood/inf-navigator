@@ -87,8 +87,8 @@ function selectionUpdate() {
     view = iview[2]*DTR;
     then = performance.now()-DTR*iview[2]/animationSpeedValue;
     let rect = canvas.getBoundingClientRect();
-    cursor.style.left = rect.left+rect.width*mouse.X/180-cursorRect.width/2+"px";
-    cursor.style.top = rect.top+rect.height*mouse.Y/180-cursorRect.height/2+"px";
+    cursor.style.left = canvas.offsetLeft+rect.width*mouse.X/180-cursorRect.width/2+"px";
+    cursor.style.top = canvas.offsetTop+rect.height*mouse.Y/180-cursorRect.height/2+"px";
     drawGraph();
 }
 infNavView.onchange = () => {
@@ -143,14 +143,14 @@ canvas.addEventListener("click",(e)=>{
     let rect = canvas.getBoundingClientRect();
     cursor.style.left = (e.pageX-cursorRect.width/2)+"px";
     cursor.style.top = (e.pageY-cursorRect.height/2)+"px";
-    mouse.X = 180*(e.clientX-rect.left)/rect.width;
-    mouse.Y = 180*(e.clientY-rect.top)/rect.height;
+    mouse.X = 180*(e.clientX-canvas.offsetLeft)/rect.width;
+    mouse.Y = 180*(e.clientY-canvas.offsetTop)/rect.height;
     updateSelectedRotation();
 },false);
 window.addEventListener("resize",()=>{
     let rect = canvas.getBoundingClientRect();
-    cursor.style.left = (mouse.X*rect.width/180+rect.left-cursorRect.width/2)+"px";
-    cursor.style.top = (mouse.Y*rect.height/180+rect.top-cursorRect.height/2)+"px";
+    cursor.style.left = (mouse.X*rect.width/180+canvas.offsetLeft-cursorRect.width/2)+"px";
+    cursor.style.top = (mouse.Y*rect.height/180+canvas.offsetTop-cursorRect.height/2)+"px";
 });
 const colorIsolateButton = document.getElementById("colorIsolateButton");
 const colorClearButton = document.getElementById("colorClearButton");
@@ -224,11 +224,17 @@ offsetSelector.XYZ.onchange = () => {
 const weldChainButton = document.getElementById("weldChainButton");
 const weldChainClear = document.getElementById("weldChainClear");
 const weldChain = document.getElementById("weldChain");
+var state = {
+    rotation: [0,0,0],
+    offset: [0,0,0]
+}
 weldChainButton.onclick = () => {
     if(!rootSelector.XYZ.hidden) {
         let root = document.createElement("fieldset");
         root.innerHTML = '<legend>ROOT</legend><div class="R3"><div class="bigNumber">'+matrix.position[0]+'</div><div class="bigNumber">'+matrix.position[1]+'</div><div class="bigNumber">'+matrix.position[2]+'</div></div>';
         weldChain.appendChild(root);
+        state.rotation = [selectedRotation.X.value,selectedRotation.Y.value,selectedRotation.Z.value];
+        state.offset = [...offset.position];
     }
     let chainElement = document.createElement("fieldset");
     chainElement.innerHTML =
@@ -243,12 +249,21 @@ weldChainButton.onclick = () => {
     drawGraph();
 }
 weldChainClear.onclick = () => {
-    chain.assign();
-    matrix.assignPosition([rootSelector.X.value,rootSelector.Y.value,rootSelector.Z.value]);
-    rootSelector.XYZ.hidden = false;
-    while(weldChain.firstChild)
-        weldChain.removeChild(weldChain.firstChild);
-    drawGraph();
+    if(rootSelector.XYZ.hidden) {
+        selectedRotation.X.value=state.rotation[0];
+        selectedRotation.Y.value=state.rotation[1];
+        selectedRotation.Z.value=state.rotation[2];
+        offsetSelector.X.value=state.offset[0];
+        offsetSelector.Y.value=state.offset[1];
+        offsetSelector.Z.value=state.offset[2];
+        offset.assignPosition(state.offset);
+        chain.assign();
+        matrix.assignPosition([rootSelector.X.value,rootSelector.Y.value,rootSelector.Z.value]);
+        rootSelector.XYZ.hidden = false;
+        while(weldChain.firstChild)
+            weldChain.removeChild(weldChain.firstChild);
+        selectionUpdate();
+    }
 }
 
 drawGraph();
