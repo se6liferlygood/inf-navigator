@@ -3,93 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
     <title>&infin; navigator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="infNavigator">
-        <h2 id="infNav">&infin; navigator</h2>
-        <div>
-            ingame you must type in the rotation in an backwards order to make it match<br>
-            for example lets say you want the rotation (a, b, c)<br>
-            then you type it in like this into f3x: (0, 0, c) &rarr; (0, b, c) &rarr; (a, b, c)<br>
-            rotation tool might say it is a different rotation but the result is the same<br><br>
-        </div>
-        <div id="infNavOutput">
-            rotation: <span id="rotationOutput">(0, 0, 0)</span><br>
-            <button onclick="setRootRotationToCurrentRotation()">USE AS ROOT ROTATION</button><br><br>
-            root rotation: <span id="rootRotationOutput">(0, 0, 0)</span><br>
-            offset: <span id="offsetOutput">(+M, +M, +M)</span><br>
-            result: <span id="resultOutput">(x, y, z)</span><br>
-            <a href="#calculationsProof">why?</a>
-        </div><br>
-        <div>CLICK TO GET ROTATION!</div>
-        <canvas id="infNavCanvas"></canvas>
-        <form autocomplete="off" class="controls">
-            <fieldset>
-                <legend><select id="infNavView" onchange="viewMode = this.value; drawInfNavMap();">
-                    <option value="0">&beta; view</option>
-                    <option value="1">&alpha; view</option>
-                    <option value="2">&gamma; view</option>
-                </select></legend>
-                <input type="number" step="2" value="0" id="infNavBeta" oninput="this.value = rotationMod(this.value); infNavBetaSlider.value = this.value; view = Number(this.value); drawInfNavMap();">
-                <div class="animationControls">
-                    <input type="checkbox" id="animationToggle" onchange="if(!animating) {infNavAnimate()} else animating = false;">
-                    <input type="range" step="2" id="infNavBetaSlider" min="0" max="360" value="0" oninput="this.value = rotationMod(this.value); infNavBeta.value = this.value; view = Number(this.value); drawInfNavMap();">
+    <div class="canvasWrapper"><canvas id="graph"></canvas></div>
+    <div class="controls C2">
+        <fieldset class="controlBox">
+            <legend><select id="infNavView">
+                <option value="0">Y VIEW</option>
+                <option value="1">X VIEW</option>
+                <option value="2">Z VIEW</option>
+            </select></legend>
+            x
+            <input type="number" step="any" value="1" id="animationSpeed">
+            <input type="range" step="2" id="animationSlider" min="0" max="360" value="0"> <br>
+            <input type="checkbox" id="animationToggle">
+        </fieldset>
+        <fieldset class="controlBox selection C2">
+            <legend>SELECTION</legend>
+            <div>
+                ROTATION
+                <div class="R3" id="selectedRotation">
+                    <input type="number" step="any" value="0" id="selectedRotationX">
+                    <input type="number" step="any" value="0" id="selectedRotationY">
+                    <input type="number" step="any" value="0" id="selectedRotationZ">
                 </div>
-            </fieldset>
-            <fieldset>
-                <legend>INCREMENT</legend>
-                <input type="number" id="infNavIncrement" step="any" value="2" min="1" oninput="if(this.value<1) this.value=1; inc = Number(this.value); infNavBeta.step = inc, infNavBetaSlider.step = inc; drawInfNavMap();">
-            </fieldset>
-            <fieldset>
-                <legend>OFFSET</legend>
-                <select id="infNavOffset" onchange="offset = Number(this.value);offsetOutput.innerHTML = '('+(offset&1?'-M':'+M')+','+(offset&2?'-M':'+M')+','+(offset&4?'-M)':'+M)'); drawInfNavMap();">
-                    <option value="0">(+M,+M,+M)</option>
-                    <option value="1">(-M,+M,+M)</option>
-                    <option value="2">(+M,-M,+M)</option>
-                    <option value="3">(-M,-M,+M)</option>
-                    <option value="4">(+M,+M,-M)</option>
-                    <option value="5">(-M,+M,-M)</option>
-                    <option value="6">(+M,-M,-M)</option>
-                    <option value="7">(-M,-M,-M)</option>
+            </div>
+            <div>
+                RESULT
+                <div class="R3" id="selectedResult">
+                   <div class="bigNumber" id="selectedResultX"></div>
+                   <div class="bigNumber" id="selectedResultY"></div>
+                   <div class="bigNumber" id="selectedResultZ"></div>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="controlBox">
+            <legend>COLORS</legend>
+            <div class="C2">
+                <button id="colorIsolateButton">ISOLATE</button>
+                <button id="colorClearButton">CLEAR</button>
+            </div>
+            <div class="C3" id="selectedColor">
+                <select id="selectedColorX">
+                    <option value="0">x</option>
+                    <option value="1">-&infin;</option>
+                    <option value="2">&infin;</option>
+                    <option value="3">NaN</option>
                 </select>
-            </fieldset>
-            <fieldset id="rootRotationControls">
-                <legend>ROOT ROTATION</legend>
-                <div class="three">
-                    <input type="number" step="any" id="RN0" value="0"> <input type="number" step="any" id="RN1" value="0"> <input type="number" step="any" id="RN2" value="0">
+                <select id="selectedColorY">
+                    <option value="0">y</option>
+                    <option value="1">-&infin;</option>
+                    <option value="2">&infin;</option>
+                    <option value="3">NaN</option>
+                </select>
+                <select id="selectedColorZ">
+                    <option value="0">z</option>
+                    <option value="1">-&infin;</option>
+                    <option value="2">&infin;</option>
+                    <option value="3">NaN</option>
+                </select>
+            </div>
+            <hr>
+            <div id="isolatedColors"></div>
+        </fieldset>
+        <fieldset class="controlBox">
+            <legend>WELD CHAIN</legend>
+            <div class="C2">
+                <button id="weldChainButton">CHAIN</button>
+                <button id="weldChainClear">CLEAR</button>
+            </div>
+            <div id="rootSelector">
+                ROOT
+                <div class="R3">
+                    <input id="rootSelectorX" value="0">
+                    <input id="rootSelectorY" value="0">
+                    <input id="rootSelectorZ" value="0">
                 </div>
-                <button type="button" class="bigButton" onclick="performRootRotation()">APPLY</button>
-                <button type="button" class="bigButton" onclick="clearRootRotation()">CLEAR</button>
-            </fieldset>
-        </form>
-        <div>select colors to isolate them, if no colors are selected then all of them will be shown</div>
-        <div id="infNavInfo"></div>
-        <button onclick="clearInfNavColors()">CLEAR</button>
-        <div id="calculationsProof">
-            
-        </div>
-    </div>
-    <hr>
-    <div>
-        <h2>M explained</h2>
-        if a &gt; 1 then aM = &infin;<br>
-        if a &lt; -1 then aM = -&infin;<br>
-        if -1 &leq; a &leq; 1 then aM = aM <br><br>
-
-        and the order of addition matters, you perform addition one at a time from the left while checking for infinites<br>
-        aM + bM + cM<br>
-        = (a+b)M + cM<br><br>
-
-        example: 0.707M + 0.5M - 0.5M = 1.207M - 0.5M = &infin; - 0.5M = &infin;<br><br>
-
-        M is for max coordinate: 340282356779733642748073463979561713663<br>
-        max coordinate can be memorized with 67:<br>
-        0xffffff7p100<br>
-        there are 6 f then 7, this representation of max can be typed into f3x<br><br>
+            </div>
+            <div id="offsetSelector">
+                OFFSET
+                <div class="R3">
+                    <input id="offsetSelectorX" value="340282356779733642748073463979561713663">
+                    <input id="offsetSelectorY" value="340282356779733642748073463979561713663">
+                    <input id="offsetSelectorZ" value="340282356779733642748073463979561713663">
+                </div>
+            </div>
+            <hr>
+            <div id="weldChain"></div>
+        </fieldset>
     </div>
     <div id="cursor">X</div>
-    <script src="main.js"></script>
+    MAX COORDINATE<br>
+    340282356779733642748073463979561713663
+    <script type="module" src="main.mjs"></script>
 </body>
 </html>
