@@ -204,12 +204,12 @@ const offsetSelector = {
     Z: document.getElementById("offsetSelectorZ")
 }
 rootSelector.XYZ.onchange = () => {
-    rootState.position[0] = Number(rootSelector.X.value);
-    rootState.position[1] = Number(rootSelector.Y.value);
-    rootState.position[2] = Number(rootSelector.Z.value);
-    rootSelector.X.value = rootState.position[0]
-    rootSelector.Y.value = rootState.position[1]
-    rootSelector.Z.value = rootState.position[2]
+    matrix.position[0] = Number(rootSelector.X.value);
+    matrix.position[1] = Number(rootSelector.Y.value);
+    matrix.position[2] = Number(rootSelector.Z.value);
+    rootSelector.X.value = matrix.position[0]
+    rootSelector.Y.value = matrix.position[1]
+    rootSelector.Z.value = matrix.position[2]
     drawGraph();
 }
 offsetSelector.XYZ.onchange = () => {
@@ -227,7 +227,7 @@ const weldChain = document.getElementById("weldChain");
 weldChainButton.onclick = () => {
     if(!rootSelector.XYZ.hidden) {
         let root = document.createElement("fieldset");
-        root.innerHTML = '<legend>ROOT</legend><div class="R3"><div class="bigNumber">'+rootState.position[0]+'</div><div class="bigNumber">'+rootState.position[1]+'</div><div class="bigNumber">'+rootState.position[2]+'</div></div>';
+        root.innerHTML = '<legend>ROOT</legend><div class="R3"><div class="bigNumber">'+matrix.position[0]+'</div><div class="bigNumber">'+matrix.position[1]+'</div><div class="bigNumber">'+matrix.position[2]+'</div></div>';
         weldChain.appendChild(root);
     }
     let chainElement = document.createElement("fieldset");
@@ -244,7 +244,7 @@ weldChainButton.onclick = () => {
 }
 weldChainClear.onclick = () => {
     chain.assign();
-    matrix.assign();
+    matrix.assignPosition([rootSelector.X.value,rootSelector.Y.value,rootSelector.Z.value]);
     rootSelector.XYZ.hidden = false;
     while(weldChain.firstChild)
         weldChain.removeChild(weldChain.firstChild);
