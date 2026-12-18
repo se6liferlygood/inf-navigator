@@ -6,7 +6,7 @@
     <title>&infin; navigator</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body><form onsubmit="return false;" autocomplete="off">
+<body>
     <div class="canvasWrapper"><canvas id="graph"></canvas></div>
     <div class="controls C2">
         <fieldset class="controlBox">
@@ -16,18 +16,18 @@
                 <option value="2">Z VIEW</option>
             </select></legend>
             x
-            <input type="number" step="any" value="1" id="animationSpeed">
-            <input type="range" step="2" id="animationSlider" min="0" max="360" value="0"> <br>
-            <input type="checkbox" id="animationToggle">
+            <input autocomplete="off" type="number" step="any" value="1" id="animationSpeed">
+            <input autocomplete="off" type="range" step="2" id="animationSlider" min="0" max="360" value="0"> <br>
+            <input autocomplete="off" type="checkbox" id="animationToggle">
         </fieldset>
         <fieldset class="controlBox selection C2">
             <legend>SELECTION</legend>
             <div>
                 ROTATION
                 <div class="R3" id="selectedRotation">
-                    <input type="number" step="any" value="0" id="selectedRotationX">
-                    <input type="number" step="any" value="0" id="selectedRotationY">
-                    <input type="number" step="any" value="0" id="selectedRotationZ">
+                    <input autocomplete="off" type="number" step="any" value="0" id="selectedRotationX">
+                    <input autocomplete="off" type="number" step="any" value="0" id="selectedRotationY">
+                    <input autocomplete="off" type="number" step="any" value="0" id="selectedRotationZ">
                 </div>
             </div>
             <div>
@@ -77,17 +77,17 @@
             <div id="rootSelector">
                 ROOT
                 <div class="R3">
-                    <input id="rootSelectorX" value="0">
-                    <input id="rootSelectorY" value="0">
-                    <input id="rootSelectorZ" value="0">
+                    <input autocomplete="off" id="rootSelectorX" value="0">
+                    <input autocomplete="off" id="rootSelectorY" value="0">
+                    <input autocomplete="off" id="rootSelectorZ" value="0">
                 </div>
             </div>
             <div id="offsetSelector">
                 CURRENT OFFSET
                 <div class="R3">
-                    <input id="offsetSelectorX" value="340282356779733642748073463979561713663">
-                    <input id="offsetSelectorY" value="340282356779733642748073463979561713663">
-                    <input id="offsetSelectorZ" value="340282356779733642748073463979561713663">
+                    <input autocomplete="off" id="offsetSelectorX" value="340282356779733642748073463979561713663">
+                    <input autocomplete="off" id="offsetSelectorY" value="340282356779733642748073463979561713663">
+                    <input autocomplete="off" id="offsetSelectorZ" value="340282356779733642748073463979561713663">
                 </div>
             </div>
             <hr>
@@ -98,5 +98,5 @@
     MAX COORDINATE<br>
     340282356779733642748073463979561713663
     <script type="module" src="main.mjs"></script>
-</form></body>
+</body>
 </html>
