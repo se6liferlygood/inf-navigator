@@ -1,137 +1,84 @@
-.infNavResult {
-    width:fit-content;
+.C3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+.C2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
 }
 
-canvas {
-    background-color: black;
-    width: 600px;
-    aspect-ratio: 1/1;
-    image-rendering: optimizeSpeed;
-    margin-top: 2px;
+.R3 {
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
 }
 
-canvas:hover {
-    cursor: pointer;
-}
-
-fieldset {
-    width: fit-content;
-    border: solid black;
+body{
+    max-width: 650px;
+    margin-inline: auto;
+    text-align: center;
 }
 
 .controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 600px;
-    margin-bottom: 10px;
-}
-
-.controls fieldset {
-    height: auto;
-    width: auto;
-}
-
-#infNavBeta {
-    width: calc(100% - 9px);
-}
-
-#infNavBetaSlider {
-    width: calc(100% - 29px);
-}
-
-#animationToggle {
-    width: fit-content;
-}
-
-#animationToggle:hover {
-    cursor: pointer;
-}
-
-.three {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    width: calc(100% - 9px);
-}
-
-.three input {
-    width: 100%;
-    -webkit-appearance: none;
-    margin: 0;
-    -moz-appearance: textfield;
-}
-
-.bigButton {
-    width: 100%;
-}
-
-#infNavInfo {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    width: 600px;
-    text-align: center;
-}
-
-.infNavColorCode {
-    border: solid rgba(0,0,0,0) 2px;
-    text-align: left;
-    border: solid rgba(0,0,0,0) 2px;
-}
-
-.infNavColorCode input:hover {
-    cursor: pointer;
-}
-
-#calculationsProof {
-    margin-top: 50px;
-}
-
-.matrices {
-    display: flex;
-    margin-top: 10px;
     height: fit-content;
 }
 
-.equal {
-    margin: auto 5px auto 0
+.controlBox {
+    min-height: 100px;
 }
 
-.matrix {
-    width: fit-content;
-    border: solid 2px black;
-    border-top: 0;
-    margin-right: 5px;
+#animationToggle {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
 }
 
-.drawLine {
-    border-top: solid 2px black;
-    width: 100%;
+#animationSlider {
+    cursor: w-resize;
 }
 
-.eraser {
-    width: calc(100% - 12px);
+#selectedResult > div {
+    padding-top: 2.5px;
+}
+
+.bigNumber {
+    overflow-x: hidden;
+}
+.bigNumber:hover {
+    overflow-x: visible;
+}
+
+.canvasWrapper {
+    max-width: 450px;
     margin-inline: auto;
-    overflow: visible;
 }
 
-.matrix table {
-    border-collapse: separate; 
-    table-layout: fixed;
-    border-spacing: 5px;
-}
-
-.matrix td {
-    text-align: center;
-    width: fit-content;
-}
-
-.eraser {
-    color: white;
+#graph {
+    display: block;
+    width: 100%;
+    margin-inline: auto;
+    background-color: black;
+    image-rendering: optimizeSpeed;
+    cursor: pointer;
 }
 
 #cursor {
     position: absolute;
+    width: fit-content;
+    height: fit-content;
     user-select: none;
-    top: 0;
-    left: 0;
     text-shadow: 0 0 10px white;
+}
+
+.isolatedColor {
+    cursor: pointer;
+}
+
+.isolatedColor > div {
+    background-color: white;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+#weldChain > fieldset {
+    margin-bottom: 10px;
 }
